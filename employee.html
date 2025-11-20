@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Employee vCard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="card" id="employeeCard">
+    <img id="empImage" alt="Employee Image">
+    <h2 id="empName"></h2>
+    <p id="empDesignation"></p>
+    <p id="empCompany"></p>
+
+    <div class="contact">
+        <p><strong>Mobile:</strong> <a id="empMobile"></a></p>
+        <p><strong>Tel:</strong> <a id="empTel"></a></p>
+        <p><strong>Email:</strong> <a id="empEmail"></a></p>
+        <p><strong>Website:</strong> <a id="empWebsite"></a></p>
+    </div>
+
+    <a id="downloadVcard" class="btn">Download vCard</a>
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const empId = urlParams.get("id");
+
+fetch("employees.json")
+    .then(res => res.json())
+    .then(data => {
+        const emp = data.employees.find(e => e.id === empId);
+
+        if (!emp) {
+            document.body.innerHTML = "<h2>Employee not found</h2>";
+            return;
+        }
+
+        document.getElementById("empImage").src = emp.image;
+        document.getElementById("empName").textContent = emp.name;
+        document.getElementById("empDesignation").textContent = emp.designation;
+        document.getElementById("empCompany").textContent = emp.company;
+
+        document.getElementById("empMobile").textContent = emp.mobile;
+        document.getElementById("empMobile").href = "tel:" + emp.mobile;
+
+        document.getElementById("empTel").textContent = emp.tel;
+        document.getElementById("empTel").href = "tel:" + emp.tel;
+
+        document.getElementById("empEmail").textContent = emp.email;
+        document.getElementById("empEmail").href = "mailto:" + emp.email;
+
+        document.getElementById("empWebsite").textContent = emp.website;
+        document.getElementById("empWebsite").href = emp.website;
+
+        // Generate vCard content
+        const vcardData =
+`BEGIN:VCARD
+VERSION:3.0
+FN:${emp.name}
+ORG:${emp.company}
+TITLE:${emp.designation}
+TEL;TYPE=CELL:${emp.mobile}
+TEL;TYPE=WORK:${emp.tel}
+EMAIL:${emp.email}
+URL:${emp.website}
+END:VCARD`;
+
+        const blob = new Blob([vcardData], { type: "text/vcard" });
+        const url = URL.createObjectURL(blob);
+        document.getElementById("downloadVcard").href = url;
+        document.getElementById("downloadVcard").download = emp.name + ".vcf";
+    });
+</script>
+
+</body>
+</html>

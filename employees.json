@@ -1,0 +1,26 @@
+{
+  "employees": [
+    {
+      "id": "john",
+      "name": "John Matthew",
+      "company": "TechNext Solutions",
+      "designation": "Business Manager",
+      "mobile": "+1-202-555-0144",
+      "tel": "+1-202-555-0198",
+      "email": "john@technext.com",
+      "website": "https://technext.com",
+      "image": "images/john.jpg"
+    },
+    {
+      "id": "sara",
+      "name": "Sara Ali",
+      "company": "TechNext Solutions",
+      "designation": "Project Lead",
+      "mobile": "+1-202-555-0123",
+      "tel": "+1-202-555-0190",
+      "email": "sara@technext.com",
+      "website": "https://technext.com",
+      "image": "images/sara.jpg"
+    }
+  ]
+}
